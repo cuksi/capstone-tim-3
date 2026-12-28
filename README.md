@@ -6,7 +6,7 @@
 
 ## Pitanje
 
-> Poslovno pitanje onako kako bi ga postavio menadžer, u jednoj rečenici. (Čas 40)
+Da li se kupci vraćaju? Koliko kupaca poruči ponovo, i šta se desi sa kupcem posle reklamacije, zavisno od toga kako je rešena.
 
 ## Odgovor
 
