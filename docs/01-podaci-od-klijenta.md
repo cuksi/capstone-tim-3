@@ -33,20 +33,16 @@ Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta 
 
 ## Pitanja za klijenta
 
-> Najmanje pet pitanja, svako sa brojem i primerom; uz svako odgovor klijenta, ili „bez odgovora" ako ga još nema.
-
-| #   | Pitanje                                                   | Odgovor klijenta                                                                                                           | Šta zbog toga radimo |
-| --- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| 1   | Ko je kupac bez id ?                                      | Gost: poručio je bez naloga. Ne možemo da kažemo da li je isti<br>gost poručio dva puta.                                   |                      |
-| 2   | Isti kupac ima različito ime i telefon. Šta važi?         | Kupac to kuca sam pri svakoj porudžbini. Pouzdan je samo id .                                                              |                      |
-| 3   | Zašto ista reklamacija ima više redova?                   | Svaki put kad operater nešto promeni, izvoz napravi nov red.<br>Važi poslednji.                                            |                      |
-| 4   | Šta sa reklamacijom bez broja<br>porudžbine?              | Operater ga nije uneo. Nekad ga je upisao u tekst. Ostale ne<br>umemo da povežemo.                                         |                      |
-| 5   | Koje kategorije reklamacija postoje?                      | Sedam: kašnjenje, oštećenje, pogrešan artikal, nedostaje artikal,<br>kvalitet, kurir, naplata. Operateri pišu kako stignu. |                      |
-| 6   | Može li se reklamacija vezati za kupca<br>preko telefona? | Može da se pokuša, ali brojevi su pisani na razne načine i ne<br>garantujemo da je to ista osoba.                          |                      |
+| #   | Pitanje                                                   | Odgovor klijenta                                                                                                           | Šta zbog toga radimo                                                                      |
+| --- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 1   | Ko je kupac bez id ?                                      | Gost: poručio je bez naloga. Ne možemo da kažemo da li je isti<br>gost poručio dva puta.                                   | Kupce bez id-a necemo korisiti u analizi                                                  |
+| 2   | Isti kupac ima različito ime i telefon. Šta važi?         | Kupac to kuca sam pri svakoj porudžbini. Pouzdan je samo id .                                                              | Za identifikaciju kupca koristimo samo id.                                                |
+| 3   | Zašto ista reklamacija ima više redova?                   | Svaki put kad operater nešto promeni, izvoz napravi nov red.<br>Važi poslednji.                                            | Koristicemo samo zadnju reklamaciju, gledano vremenski.                                   |
+| 4   | Šta sa reklamacijom bez broja porudžbine?                 | Operater ga nije uneo. Nekad ga je upisao u tekst. Ostale ne<br>umemo da povežemo.                                         | Proveriti da li postoji broj reklamacije u tekstu, ako nema onda se ne koristi u analizi. |
+| 5   | Koje kategorije reklamacija postoje?                      | Sedam: kašnjenje, oštećenje, pogrešan artikal, nedostaje artikal,<br>kvalitet, kurir, naplata. Operateri pišu kako stignu. | Moramo da ujednacimo kategorije koje imaju isto znacenje a drugaciji zapis.               |
+| 6   | Može li se reklamacija vezati za kupca<br>preko telefona? | Može da se pokuša, ali brojevi su pisani na razne načine i ne<br>garantujemo da je to ista osoba.                          | Posto nije sigurno da je isti kupca, vezivanje kupca raditi samo preko id-a.              |
 
 ## Otvorena pitanja
-
-> Ono na šta klijent nije odgovorio, a utiče na tabele. Dok je pitanje ovde, niko ne nagađa odgovor: ni član tima, ni AI alat.
 
 
 - Da li povratak kupca posmatramo od trenutka podnošenja reklamacije ili od trenutka njenog rešavanja?
