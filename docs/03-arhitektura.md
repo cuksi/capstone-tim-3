@@ -1,14 +1,12 @@
 # Arhitektura
 
-> Počinje na Času 40 (vežba 3) i dopunjava se na svakom času do 44. Ispod svakog naslova je jedna rečenica o tome šta tu piše; obrišite je kada deo popunite.
-
 ## Put podataka
 
-> Crtež od fajla do izveštaja: koji fajlovi stižu, u koju tabelu ide svaki, šta nastaje iz čega. Ima isti broj zadataka kao job. (Čas 40, dopuna do Časa 44)
 
+![](images/cap 2.JPG)
 ## Šta stiže kada
 
-> Koji izvori stižu svakog dana, a koji povremeno, i šta se radi kada isti fajl stigne ponovo. (Čas 40)
+Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dnevno.
 
 ## Šta job pokreće
 
