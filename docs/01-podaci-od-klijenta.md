@@ -28,7 +28,7 @@ Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta 
 ## Veze
 
 - Porudzbina sa dostavama 78004, a 1170 bez dostava.
-- Svih 187006 dostava iz januara i februara imaju svoju porudžbinu
+- Od svih 187006 dostava iz januara i februara samo 76942 dostava ima svoju porudžbinu iliti samo 41.15%
 - Od ukupno 712016 stavki, 709357 ima proizvod unutar kataloga. A 120 proizvoda ima bar jednu porudzbinu.
 - Broj reklamacija koji se nalazi unutar porudzbina 8908, razlika 2380.
 
