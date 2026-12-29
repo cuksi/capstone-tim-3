@@ -1,0 +1,68 @@
+resources:
+  jobs:
+    Projekat_Grupa_3:
+      name: Projekat Grupa 3
+      tasks:
+        - task_key: raw_porudzbine
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/raw/raw_porudzbine
+            source: WORKSPACE
+        - task_key: raw_reklamacije
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/raw/raw_reklamacije
+            source: WORKSPACE
+        - task_key: refined_porudzbine
+          depends_on:
+            - task_key: raw_porudzbine
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/refined/refined_porudzbine
+            source: WORKSPACE
+        - task_key: fact_porudzbine
+          depends_on:
+            - task_key: refined_porudzbine
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/modeled/fact_porudzbine
+            source: WORKSPACE
+        - task_key: refined_kupci
+          depends_on:
+            - task_key: raw_porudzbine
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/refined/refined_kupci
+            source: WORKSPACE
+        - task_key: dim_kupci
+          depends_on:
+            - task_key: refined_kupci
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/modeled/dim_kupci
+            source: WORKSPACE
+        - task_key: refined_reklamacije
+          depends_on:
+            - task_key: raw_reklamacije
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/refined/refined_reklamacije
+            source: WORKSPACE
+        - task_key: dim_datum
+          depends_on:
+            - task_key: refined_porudzbine
+            - task_key: refined_reklamacije
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/modeled/dim_datum
+            source: WORKSPACE
+        - task_key: fact_reklamacije_ishod
+          depends_on:
+            - task_key: refined_reklamacije
+            - task_key: refined_porudzbine
+          notebook_task:
+            notebook_path: /Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/tok/modeled/fact_reklamacija_ishod
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: katalog
+          default: brzakorpa_dev
+        - name: datum_od
+          default: 2024-01-01
+        - name: datum_do
+          default: 2024-02-29
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/gorandjuric86@gmail.com
