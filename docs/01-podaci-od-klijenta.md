@@ -1,30 +1,48 @@
 # Šta smo dobili od klijenta
 
-> Popunjava se na Času 40 (vežba 1), a odgovori klijenta posle sastanka. Ispod svakog naslova je jedna rečenica o tome šta tu piše; obrišite je kada deo popunite.
+Od klijenta smo dobili dnevne fajlove sa porudžbinama i reklamacijama za januar i februar 2024. (po jedan fajl za svaki dan) i jedan fajl sa spiskom svih proizvoda.
 
 ## Popis
 
-> Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta je jedan red, i po čemu se red prepoznaje.
+Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta je jedan red, i po čemu se red prepoznaje.
 
-| Izvor | Fajlova | Period | Redova | Jedan red je | Ključ, i da li je jedinstven |
-|---|---|---|---|---|---|
-| | | | | | |
+| Izvor       | Fajlova |             Period              | Redova |                Jedan red je                 |       Ključ, i da li je jedinstven        |
+| ----------- | :-----: | :-----------------------------: | :----: | :-----------------------------------------: | :---------------------------------------: |
+| porudzbine  |   60    | od 2024-01-01 <br>do 2024-02-29 | 79174  | jedna porudzbina, sa jednom ili vise stavki | da,<br>broj porudzbine<br>(kolona: broj)  |
+| reklamacije |   65    | od 2024-01-01 <br>do 2024-03-05 | 11285  |  jedna reklamacija, sa razlogom i resenjem  | nije,<br>broj reklamacije<br>(kolona: id) |
+| proizvodi   |    1    | od 2024-01-10 <br>do 2024-02-01 |  132   |    jedan proizvod, sa opisom i kolicinom    |           nije,<br>(kolona: id)           |
 
 ## Nalazi
 
-> Najmanje dva nalaza po izvoru: sve što utiče na to kako će tabele izgledati, sa brojem i jednim primerom.
+1) Porudzbine:
+	1) Svi izvorni fajlovi nemaju iste kolone a predstavljaju istu vrednost (pojavljuje se kolicina i kol kolona).
+	2) Postoje porudzbine koje nemaju kupce, ukupno 6349.
+2) Reklamacije:
+	1) Postoje reklamacije sa istim kljucem, ukupno 6570.
+	2) Postoje reklamacije bez broja porudzbine, ukupno 2380.
+	3) Kategorije imaju razlicite nazive za isto.
+3) Proizvodi:
+	1) Kljuc nije jedinstven, promenjena kolicina_u_pakovanju. Vazi od 1 februara.
+	2) Proizvodi imaju razlicite jedince mere, a za 7 proizvoda nedostaje kolicina (NULL),
 
 ## Veze
 
-> Koliko redova jednog izvora nalazi par u drugom, u oba smera, sa brojevima.
+- Porudzbina sa dostavama 78004, a 1170 bez dostava.
+- Od ukupno 712016 stavki, 709357 ima proizvod unutar kataloga. A 126 proizvoda ima bar jednu porudzbinu.
+- Broj reklamacija koji se nalazi unutar porudzbina 8908, razlika 2380.
 
 ## Pitanja za klijenta
 
 > Najmanje pet pitanja, svako sa brojem i primerom; uz svako odgovor klijenta, ili „bez odgovora" ako ga još nema.
 
-| # | Pitanje | Odgovor klijenta | Šta zbog toga radimo |
-|---|---|---|---|
-| | | | |
+| #   | Pitanje                                                   | Odgovor klijenta                                                                                                           | Šta zbog toga radimo |
+| --- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 1   | Ko je kupac bez id ?                                      | Gost: poručio je bez naloga. Ne možemo da kažemo da li je isti<br>gost poručio dva puta.                                   |                      |
+| 2   | Isti kupac ima različito ime i telefon. Šta važi?         | Kupac to kuca sam pri svakoj porudžbini. Pouzdan je samo id .                                                              |                      |
+| 3   | Zašto ista reklamacija ima više redova?                   | Svaki put kad operater nešto promeni, izvoz napravi nov red.<br>Važi poslednji.                                            |                      |
+| 4   | Šta sa reklamacijom bez broja<br>porudžbine?              | Operater ga nije uneo. Nekad ga je upisao u tekst. Ostale ne<br>umemo da povežemo.                                         |                      |
+| 5   | Koje kategorije reklamacija postoje?                      | Sedam: kašnjenje, oštećenje, pogrešan artikal, nedostaje artikal,<br>kvalitet, kurir, naplata. Operateri pišu kako stignu. |                      |
+| 6   | Može li se reklamacija vezati za kupca<br>preko telefona? | Može da se pokuša, ali brojevi su pisani na razne načine i ne<br>garantujemo da je to ista osoba.                          |                      |
 
 ## Otvorena pitanja
 
