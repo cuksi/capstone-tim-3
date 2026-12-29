@@ -17,7 +17,6 @@ Izveštaj treba da odgovori na sledeća pitanja:
 | Kupac | Jednog registrovanog kupca | kupac.id | porudzbine |
 | Porudžbina | Jednu porudžbinu | broj | porudzbine |
 | Reklamacija | Jednu reklamaciju u poslednjem poznatom stanju | id | reklamacije |
-| Rešenje reklamacije | Jedan način rešavanja reklamacije | resenje.tip | reklamacije |
 | Datum | Jedan kalendarski dan | datum_key | Generisana tabela |
 
 Kupce izdvajamo iz porudžbina jer nemamo poseban fajl sa podacima o kupcima.
@@ -28,18 +27,35 @@ Kupce izdvajamo iz porudžbina jer nemamo poseban fajl sa podacima o kupcima.
 |---|---|---|---|---|
 | raw | porudzbine | Jedna porudžbina sa stavkama | broj | JSON fajlovi porudžbina |
 | raw | reklamacije | Jedna verzija reklamacije | id i izmenjeno (proveriti jedinstvenost) | JSONL fajlovi reklamacija |
-| raw | proizvodi | Jedan proizvod u određenom pakovanju | id nije jedinstven | proizvodi.csv |
-| raw | dostave | Jedna dostava | delivery_id | CSV fajlovi dostava |
 | refined | kupci | Jedan registrovani kupac | kupac_id | raw.porudzbine |
 | refined | porudzbine | Jedna porudžbina | porudzbina_id | raw.porudzbine |
 | refined | reklamacije | Poslednja verzija reklamacije | reklamacija_id | raw.reklamacije |
 | modeled | dim_kupci | Jedan registrovani kupac | kupac_id | refined.kupci |
 | modeled | dim_datum | Jedan kalendarski dan | datum_key | Generisana tabela |
-| modeled | dim_resenje | Jedan način rešavanja reklamacije | resenje_id | refined.reklamacije |
 | modeled | fact_porudzbine | Jedna porudžbina | porudzbina_id | refined.porudzbine |
-| modeled | fact_reklamacije | Jedna reklamacija | reklamacija_id | refined.reklamacije i refined.porudzbine |
+| modeled | fact_reklamacija_ishod | Jedna reklamacija sa ishodom i podacima o narednim kupovinama | reklamacija_id | refined.reklamacije i refined.porudzbine |
 
-Novčane iznose (ukupno, popust i iznos_povracaja) čuvamo kao decimal(12,2).
+U raw sloju čuvamo sve izvorne podatke sa nazivom izvornog fajla i vremenom učitavanja.
+
+U refined.reklamacije zadržavamo poslednju verziju svake reklamacije prema koloni izmenjeno.
+
+Novčane iznose (ukupno, popust i iznos_resenja) čuvamo kao decimal(12,2).
+
+U tabeli fact_porudzbine pratimo redni broj kupovine za svakog registrovanog kupca.
+
+U tabeli fact_reklamacija_ishod pratimo sledeće pokazatelje:
+
+- vreme_prijave – vreme prijave reklamacije.
+- vreme_sledece_porudzbine – vreme prve naredne porudžbine u posmatranom periodu.
+- tip_resenja – način na koji je reklamacija rešena.
+- iznos_resenja – iznos povraćaja po reklamaciji.
+- porucio_ponovo – pokazatelj da li je kupac ponovo poručio (1 ili 0).
+- broj_ponovnih_porudzbina – broj narednih porudžbina kupca u posmatranom periodu.
+- dani_do_sledece_porudzbine – broj dana do prve naredne porudžbine.
+
+Ukoliko reklamaciju nije moguće povezati sa kupcem, pokazatelji ponovne kupovine imaju vrednost NULL.
+
+Početak i trajanje perioda u kojem posmatramo ponovnu kupovinu potrebno je dodatno definisati.
 
 ## Veze
 
@@ -49,7 +65,8 @@ Novčane iznose (ukupno, popust i iznos_povracaja) čuvamo kao decimal(12,2).
 - Preko broja porudžbine povezujemo reklamaciju sa kupcem.
 - Na osnovu ID-ja kupca pratimo njegove naredne kupovine.
 - Preko dimenzije datuma pratimo porudžbine i reklamacije po vremenskim periodima.
-- Preko dimenzije rešenja pratimo povratak kupaca u zavisnosti od načina rešavanja reklamacije.
+
+Kupac_id u tabeli fact_reklamacija_ishod dobijamo povezivanjem reklamacija sa porudžbinama preko porudzbina_id, jer izvorni podaci o reklamacijama ne sadrže identifikator kupca.
 
 ```mermaid
 erDiagram
@@ -65,11 +82,6 @@ erDiagram
         string dan_u_nedelji
     }
 
-    dim_resenje {
-        int resenje_id PK
-        string tip_resenja
-    }
-
     fact_porudzbine {
         string porudzbina_id PK
         int kupac_id FK
@@ -81,25 +93,27 @@ erDiagram
         int redni_broj_kupovine
     }
 
-    fact_reklamacije {
+    fact_reklamacija_ishod {
         string reklamacija_id PK
         string porudzbina_id FK
         int kupac_id FK
         date datum_prijave_key FK
-        int resenje_id FK
         timestamp vreme_prijave
-        timestamp vreme_poslednje_izmene
+        timestamp vreme_sledece_porudzbine
         string kategorija
         string status
-        decimal iznos_povracaja
+        string tip_resenja
+        decimal iznos_resenja
+        int porucio_ponovo
+        int broj_ponovnih_porudzbina
+        int dani_do_sledece_porudzbine
     }
 
     dim_kupci o|--o{ fact_porudzbine : kupac_id
-    dim_kupci o|--o{ fact_reklamacije : kupac_id
+    dim_kupci o|--o{ fact_reklamacija_ishod : kupac_id
     dim_datum ||--o{ fact_porudzbine : datum_key
-    dim_datum ||--o{ fact_reklamacije : datum_prijave_key
-    dim_resenje o|--o{ fact_reklamacije : resenje_id
-    fact_porudzbine o|--o{ fact_reklamacije : porudzbina_id
+    dim_datum ||--o{ fact_reklamacija_ishod : datum_prijave_key
+    fact_porudzbine o|--o{ fact_reklamacija_ishod : porudzbina_id
 ```
 
 ## Lični podaci
