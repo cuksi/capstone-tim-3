@@ -23,12 +23,12 @@ Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta 
 	3) Kategorije imaju razlicite nazive za isto.
 3) Proizvodi:
 	1) Kljuc nije jedinstven, promenjena kolicina_u_pakovanju. Vazi od 1 februara.
-	2) Proizvodi imaju razlicite jedince mere, a za 7 proizvoda nedostaje kolicina (NULL),
+	2) Proizvodi imaju razlicite jedince mere, a za 4 proizvoda nedostaje kolicina (NULL),
 
 ## Veze
 
 - Porudzbina sa dostavama 78004, a 1170 bez dostava.
-- Od ukupno 712016 stavki, 709357 ima proizvod unutar kataloga. A 126 proizvoda ima bar jednu porudzbinu.
+- Od ukupno 712016 stavki, 709357 ima proizvod unutar kataloga. A 120 proizvoda ima bar jednu porudzbinu.
 - Broj reklamacija koji se nalazi unutar porudzbina 8908, razlika 2380.
 
 ## Pitanja za klijenta
@@ -47,3 +47,14 @@ Za svaki izvor: koliko fajlova ima i koji period pokrivaju, koliko redova, šta 
 ## Otvorena pitanja
 
 > Ono na šta klijent nije odgovorio, a utiče na tabele. Dok je pitanje ovde, niko ne nagađa odgovor: ni član tima, ni AI alat.
+
+
+- Da li povratak kupca posmatramo od trenutka podnošenja reklamacije ili od trenutka njenog rešavanja?
+
+- Da li postoji vremenski period u kojem kupac treba ponovo da poruči da bi se smatrao povratnikom?
+
+- Kako posmatramo kupce koji imaju više reklamacija sa različitim ishodima?
+
+- Kako tretiramo reklamacije koje još uvek nisu rešene?
+
+- Kako posmatramo povratak kupaca kojima je reklamacija rešena krajem februara, s obzirom na to da podatke o porudžbinama imamo zaključno sa 29. februarom?
