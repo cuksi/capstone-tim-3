@@ -3,7 +3,7 @@
 ## Put podataka
 
 
-![[cap 2.jpg|700]]
+![](/Workspace/Users/gorandjuric86@gmail.com/capstone-tim-3/docs/cap 2.JPG)
 ## Šta stiže kada
 
 Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dnevno.
