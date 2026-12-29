@@ -118,16 +118,36 @@ erDiagram
 
 ## Lični podaci
 
-> Koje kolone sadrže ime, telefon ili mejl, u kom sloju se zaustavljaju, i ko sme da ih vidi.
+U tabeli raw.porudzbine lični podaci se nalaze u poljima kupac.ime, kupac.tel, kupac.telefon, kupac.email i kupac.adresa.
+
+U tabeli raw.reklamacije lični podaci se mogu nalaziti u kolonama prijavio i tekst.
+
+Lični podaci se zadržavaju do refined sloja i ne prenose se u modeled sloj.
+
+Pristup ličnim podacima dozvoljen je samo korisničkoj podršci.
 
 ## Odluke
 
-> Najmanje tri mesta na kojima ste mogli i drugačije, svako u obliku iz [SMERNICE.md](../SMERNICE.md): kontekst, odluka, druga mogućnost, posledice.
+### Odluka 1: Ponovno učitavanje istog fajla ne duplira podatke
 
-### Odluka 1: (odluka kao kratka tvrdnja)
+- **Datum i status:** 29.12.2026, predlog
+- **Kontekst:** Isti dnevni fajl može biti učitan više puta.
+- **Odluka:** Prilikom ponovnog učitavanja zamenjujemo podatke za taj dan.
+- **Druga mogućnost:** Pri svakom učitavanju dodajemo sve redove.
+- **Posledice:** Sprečavamo dupliranje podataka i obezbeđujemo idempotentnost.
 
-- **Datum i status:**
-- **Kontekst:**
-- **Odluka:**
-- **Druga mogućnost:**
-- **Posledice:**
+### Odluka 2: Zadržavamo poslednju verziju reklamacije
+
+- **Datum i status:** 29.12.2026, predlog
+- **Kontekst:** Svaka izmena reklamacije pravi novi red sa istim ID-jem.
+- **Odluka:** U refined sloju zadržavamo poslednju verziju reklamacije prema koloni izmenjeno.
+- **Druga mogućnost:** Zadržavamo sve verzije reklamacije u refined sloju.
+- **Posledice:** Svaku reklamaciju brojimo samo jednom, a istoriju izmena čuvamo u raw sloju.
+
+### Odluka 3: Kupce identifikujemo preko kupac_id
+
+- **Datum i status:** 29.12.2026, predlog
+- **Kontekst:** Isti kupac može prilikom poručivanja uneti različito ime, telefon ili adresu.
+- **Odluka:** Kupce identifikujemo preko kupac_id.
+- **Druga mogućnost:** Kupce identifikujemo preko telefona ili email adrese.
+- **Posledice:** Izbegavamo pogrešno povezivanje kupaca. Za goste bez ID-ja ne možemo da utvrdimo da li su ponovo poručili.
