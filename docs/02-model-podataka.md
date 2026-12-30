@@ -25,37 +25,49 @@ Kupce izdvajamo iz porudžbina jer nemamo poseban fajl sa podacima o kupcima.
 
 | Sloj | Tabela | Jedan red je | Ključ | Nastaje iz |
 |---|---|---|---|---|
-| raw | porudzbine | Jedna porudžbina sa stavkama | broj | JSON fajlovi porudžbina |
-| raw | reklamacije | Jedna verzija reklamacije | id i izmenjeno (proveriti jedinstvenost) | JSONL fajlovi reklamacija |
-| refined | kupci | Jedan registrovani kupac | kupac_id | raw.porudzbine |
-| refined | porudzbine | Jedna porudžbina | porudzbina_id | raw.porudzbine |
-| refined | reklamacije | Poslednja verzija reklamacije | reklamacija_id | raw.reklamacije |
-| modeled | dim_kupci | Jedan registrovani kupac | kupac_id | refined.kupci |
+| raw | raw_porudzbine | Jedna stavka porudžbine | broj nije jedinstven, proveriti kombinaciju sa sifra | JSON fajlovi porudžbina |
+| raw | raw_reklamacije | Jedna verzija reklamacije | id i izmenjeno (proveriti jedinstvenost) | JSONL fajlovi reklamacija |
+| refined | refined_kupci | Jedan registrovani kupac | kupac_id | raw.raw_porudzbine |
+| refined | refined_porudzbine | Jedna porudžbina | porudzbina_id | raw.raw_porudzbine |
+| refined | refined_reklamacije | Poslednja verzija jedne reklamacije | reklamacija_id | raw.raw_reklamacije |
+| modeled | dim_kupci | Jedan registrovani kupac | kupac_id | refined.refined_kupci |
 | modeled | dim_datum | Jedan kalendarski dan | datum_key | Generisana tabela |
-| modeled | fact_porudzbine | Jedna porudžbina | porudzbina_id | refined.porudzbine |
-| modeled | fact_reklamacija_ishod | Jedna reklamacija sa ishodom i podacima o narednim kupovinama | reklamacija_id | refined.reklamacije i refined.porudzbine |
+| modeled | fact_porudzbine | Jedna porudžbina | porudzbina_id | refined.refined_porudzbine |
+| modeled | fact_reklamacija_ishod | Jedna reklamacija sa ishodom i podacima o narednim kupovinama | reklamacija_id | refined.refined_reklamacije i refined.refined_porudzbine |
 
-U raw sloju čuvamo sve izvorne podatke sa nazivom izvornog fajla i vremenom učitavanja.
+U raw sloju čuvamo izvorne podatke sa nazivom izvornog fajla,
+datumom fajla i vremenom učitavanja.
 
-U refined.reklamacije zadržavamo poslednju verziju svake reklamacije prema koloni izmenjeno.
+U raw.raw_porudzbine jedan red predstavlja jednu stavku porudžbine.
+U refined.refined_porudzbine izdvajamo jedinstvene porudžbine kako
+ne bi došlo do višestrukog sabiranja ukupnog iznosa porudžbine.
 
-Novčane iznose (ukupno, popust i iznos_resenja) čuvamo kao decimal(12,2).
+U refined.refined_reklamacije zadržavamo poslednju verziju svake
+reklamacije prema koloni izmenjeno. Ujednačavamo nazive kategorija
+i pokušavamo da izdvojimo nedostajući broj porudžbine iz teksta
+reklamacije.
 
-U tabeli fact_porudzbine pratimo redni broj kupovine za svakog registrovanog kupca.
+Novčane iznose (ukupno, popust i iznos_resenja) čuvamo kao decimal(10,2)
+u refined i modeled sloju.
+
+U tabeli fact_porudzbine pratimo redni broj kupovine za svakog
+registrovanog kupca.
 
 U tabeli fact_reklamacija_ishod pratimo sledeće pokazatelje:
 
 - vreme_prijave – vreme prijave reklamacije.
-- vreme_sledece_porudzbine – vreme prve naredne porudžbine u posmatranom periodu.
+- vreme_sledece_porudzbine – vreme prve naredne porudžbine.
 - tip_resenja – način na koji je reklamacija rešena.
 - iznos_resenja – iznos povraćaja po reklamaciji.
 - porucio_ponovo – pokazatelj da li je kupac ponovo poručio (1 ili 0).
-- broj_ponovnih_porudzbina – broj narednih porudžbina kupca u posmatranom periodu.
+- broj_ponovnih_porudzbina – broj narednih porudžbina u posmatranom periodu.
 - dani_do_sledece_porudzbine – broj dana do prve naredne porudžbine.
 
-Ukoliko reklamaciju nije moguće povezati sa kupcem, pokazatelji ponovne kupovine imaju vrednost NULL.
+Ukoliko reklamaciju nije moguće povezati sa kupcem, pokazatelji
+ponovne kupovine imaju vrednost NULL.
 
-Početak i trajanje perioda u kojem posmatramo ponovnu kupovinu potrebno je dodatno definisati.
+Početak i trajanje perioda u kojem posmatramo ponovnu kupovinu
+potrebno je dodatno definisati.
 
 ## Veze
 
@@ -118,11 +130,14 @@ erDiagram
 
 ## Lični podaci
 
-U tabeli raw.porudzbine lični podaci se nalaze u poljima kupac.ime, kupac.tel, kupac.telefon, kupac.email i kupac.adresa.
+U tabeli raw.raw_porudzbine lične podatke sadrže kolone ime,
+tel, telefon, email i adresa.
 
-U tabeli raw.reklamacije lični podaci se mogu nalaziti u kolonama prijavio i tekst.
+U tabeli raw_reklamacije lični podaci se mogu nalaziti
+u kolonama prijavio, tekst i resenje.operater.
 
-Lični podaci se zadržavaju do refined sloja i ne prenose se u modeled sloj.
+Lični podaci se zadržavaju u raw sloju i ne prenose se
+u refined i modeled sloj.
 
 Pristup ličnim podacima dozvoljen je samo korisničkoj podršci.
 
