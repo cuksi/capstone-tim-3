@@ -18,11 +18,10 @@ Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dn
 
 ## Kako se koja tabela puni
 
-> Za svaku tabelu: način punjenja pri ponovnom pokretanju, i razlog. (Čas 41, novi red za svaku novu tabelu)
-
 | Tabela | Način | Zašto |
 |---|---|---|
-| | | |
+| refined.refined_reklamacije | INSERT OVERWRITE | Pri svakom pokretanju ponovo obrađujemo sve podatke iz raw.raw_reklamacije i zadržavamo poslednju verziju svake reklamacije prema koloni izmenjeno. Količina podataka je mala, pa je ovaj način punjenja prihvatljiv. |
+
 
 ## Šta tok radi kada nešto nije kako treba
 
