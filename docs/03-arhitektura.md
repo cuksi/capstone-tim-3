@@ -20,6 +20,7 @@ Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dn
 
 | Tabela | Način | Zašto |
 |---|---|---|
+| refined.refined_kupci | INSERT OVERWRITE | Pri svakom pokretanju iz svih dostupnih porudžbina izdvajamo jedinstvene registrovane kupce i računamo vreme njihove prve i poslednje porudžbine. |
 | refined.refined_reklamacije | INSERT OVERWRITE | Pri svakom pokretanju ponovo obrađujemo sve podatke iz raw.raw_reklamacije i zadržavamo poslednju verziju svake reklamacije prema koloni izmenjeno. Količina podataka je mala, pa je ovaj način punjenja prihvatljiv. |
 
 
