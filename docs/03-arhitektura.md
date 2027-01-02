@@ -10,11 +10,11 @@ Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dn
 
 ## Šta job pokreće
 
-> Spisak zadataka redom: ime, šta čita, šta upisuje, od čega zavisi. (Čas 40 bez koda, Čas 41 po job-u)
-
 | Zadatak | Fajl | Čita | Upisuje | Zavisi od |
 |---|---|---|---|---|
-| | | | | |
+| refined_kupci | tok/refined/refined_kupci.ipynb | raw.raw_porudzbine | refined.refined_kupci | raw_porudzbine |
+| refined_reklamacije | tok/refined/refined_reklamacije.ipynb | raw.raw_reklamacije | refined.refined_reklamacije | raw_reklamacije |
+| dim_kupci | tok/modeled/dim_kupci.ipynb | refined.refined_kupci, refined.refined_porudzbine | modeled.dim_kupci | refined_kupci, refined_porudzbine |
 
 ## Kako se koja tabela puni
 
@@ -22,6 +22,7 @@ Fajlovi klijenata reklamacije i porudzbine stizu na dnevnom nivou, jedan fajl dn
 |---|---|---|
 | refined.refined_kupci | INSERT OVERWRITE | Pri svakom pokretanju iz svih dostupnih porudžbina izdvajamo jedinstvene registrovane kupce i računamo vreme njihove prve i poslednje porudžbine. |
 | refined.refined_reklamacije | INSERT OVERWRITE | Pri svakom pokretanju ponovo obrađujemo sve podatke iz raw.raw_reklamacije i zadržavamo poslednju verziju svake reklamacije prema koloni izmenjeno. Količina podataka je mala, pa je ovaj način punjenja prihvatljiv. |
+| modeled.dim_kupci | INSERT OVERWRITE | Pri svakom pokretanju ponovo računamo broj jedinstvenih porudžbina po kupcu i određujemo da li je kupac poručio više od jednog puta. |
 
 
 ## Šta tok radi kada nešto nije kako treba
